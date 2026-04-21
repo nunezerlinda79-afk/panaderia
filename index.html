@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panadería La Tradición - Pan fresco todos los días. Realiza tu pedido directamente por WhatsApp al 63347328">
+    <title>Panadería La Tradición • Pan Fresco &amp; Delicioso</title>
+    <style>
+        :root {
+            --primary: #d97706;
+            --secondary: #f59e0b;
+            --dark: #451a03;
+            --light: #fffbeb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--dark), #78350f);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        nav {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 600%22%3E%3Crect width=%221200%22 height=%22600%22 fill=%22%23d97706%22/%3E%3Ctext x=%22600%22 y=%22300%22 font-size=%22180%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22%23fffbeb%22%3E%F0%9F%A5%96%3C/text%3E%3C/svg%27') center/cover no-repeat;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--dark);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(245, 158, 11, 0.5);
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        .btn-whatsapp:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: #20c65d;
+        }
+        
+        section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+        
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(217, 119, 6, 0.2);
+        }
+        
+        .product-emoji {
+            font-size: 4rem;
+            text-align: center;
+            padding: 1.5rem 0;
+            background: #fffbeb;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .cart-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cart-btn:hover {
+            background: #b45309;
+        }
+        
+        .cart-summary {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            padding: 1.5rem;
+            width: 320px;
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .cart-summary.show {
+            display: flex;
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #25D366;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+            z-index: 3000;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 4000;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            padding: 2rem;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: #fffbeb;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">
+                🥐 Panadería <span>La Tradición</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <a href="https://wa.me/59163347328?text=Hola%20Panader%C3%ADa%20La%20Tradici%C3%B3n%2C%20quiero%20hacer%20un%20pedido%20%F0%9F%A5%96" 
+               target="_blank"
+               class="btn btn-whatsapp" style="padding: 12px 24px; font-size: 1rem;">
+                📲 63347328
+            </a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>¡El aroma del pan recién horneado!</h1>
+            <p>Panadería La Tradición • Desde 2015 trayendo el mejor pan artesanal a tu mesa</p>
+            <div>
+                <a href="#productos" class="btn btn-primary">
+                    🥖 Ver nuestro menú
+                </a>
+                <a href="https://wa.me/59163347328?text=Hola%20%F0%9F%91%8B%20quiero%20hacer%20mi%20primer%20pedido%20en%20Panader%C3%ADa%20La%20Tradici%C3%B3n" 
+                   target="_blank"
+                   class="btn btn-whatsapp">
+                    📲 Pedir por WhatsApp
+                </a>
+            </div>
+            <p style="margin-top: 2rem; font-size: 1.1rem; opacity: 0.9;">
+                📍 Calle Principal #123 • Abierto de 6:00 am a 8:00 pm
+            </p>
+            <div style="margin-top: 3rem; display: flex; justify-content: center; gap: 30px; font-size: 2.5rem;">
+                🥖 🥐 🥨 🍞 🧁
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos">
+        <h2 class="section-title">Nuestros Productos Frescos</h2>
+        
+        <div class="products-grid" id="products-grid">
+            <!-- Los productos se generan con JavaScript -->
+        </div>
+    </section>
+
+    <!-- CARRITO FLOTANTE -->
+    <div id="cart-summary" class="cart-summary">
+        <h3>🛒 Tu Carrito (<span id="cart-count">0</span>)</h3>
+        <div id="cart-items" style="max-height: 280px; overflow-y: auto;"></div>
+        
+        <div style="border-top: 2px dashed #ddd; padding-top: 1rem; margin-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 700;">
+                <span>Total:</span>
+                <span id="cart-total">Bs. 0</span>
+            </div>
+        </div>
+        
+        <button onclick="enviarPedidoWhatsApp()" 
+                style="width: 100%; background: #25D366; color: white; border: none; padding: 16px; border-radius: 9999px; font-size: 1.2rem; font-weight: 700; margin-top: 1rem; cursor: pointer;">
+            📲 Enviar pedido por WhatsApp
+        </button>
+        
+        <button onclick="toggleCart()" 
+                style="width: 100%; background: #ddd; color: #444; border: none; padding: 12px; border-radius: 9999px; margin-top: 10px; cursor: pointer;">
+            Cerrar carrito
+        </button>
+    </div>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/59163347328?text=Hola%20Panader%C3%ADa%20La%20Tradici%C3%B3n%2C%20quiero%20hacer%20un%20pedido%20%F0%9F%A5%96" 
+       target="_blank"
+       class="floating-whatsapp" title="63347328 - Pedir por WhatsApp">
+        📲
+    </a>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" style="background: #fffbeb;">
+        <h2 class="section-title">¿Quiénes somos?</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; max-width: 1100px; margin: 0 auto;">
+            <div style="flex: 1; min-width: 300px;">
+                <p style="font-size: 1.3rem; line-height: 1.8;">
+                    Desde 2015 horneamos con amor cada día. Utilizamos ingredientes naturales, harina de primera calidad y recetas tradicionales de la abuela.
+                </p>
+                <p style="margin-top: 1.5rem; font-size: 1.2rem;">
+                    Nuestro pan llega caliente a tu mesa. ¡Prueba la diferencia!
+                </p>
+                <div style="margin-top: 2rem; display: flex; gap: 20px; flex-wrap: wrap;">
+                    <div style="background: white; padding: 1rem 1.5rem; border-radius: 9999px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        🔥 Horno de leña
+                    </div>
+                    <div style="background: white; padding: 1rem 1.5rem; border-radius: 9999px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        🌾 100% artesanal
+                    </div>
+                    <div style="background: white; padding: 1rem 1.5rem; border-radius: 9999px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        🚀 Entrega en 30 min
+                    </div>
+                </div>
+            </div>
+            <div style="flex: 1; min-width: 300px; font-size: 7rem; text-align: center; opacity: 0.9;">
+                🥖🍞🥐
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE CONFIRMACIÓN DE PEDIDO -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2 style="text-align: center; margin-bottom: 1rem;">✅ ¡Pedido listo para enviar!</h2>
+            <p id="modal-message" style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem;"></p>
+            
+            <div style="display: flex; gap: 15px;">
+                <button onclick="enviarPedidoWhatsAppFinal()" 
+                        style="flex: 1; background: #25D366; color: white; border: none; padding: 18px; border-radius: 9999px; font-size: 1.2rem; font-weight: 700;">
+                    📲 Abrir WhatsApp ahora
+                </button>
+                <button onclick="cerrarModal()" 
+                        style="flex: 1; background: #ddd; color: #333; border: none; padding: 18px; border-radius: 9999px; font-size: 1.2rem;">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contacto">
+        <div style="max-width: 1280px; margin: 0 auto;">
+            <p style="font-size: 1.8rem; margin-bottom: 1rem;">🥐 Panadería La Tradición</p>
+            <p>📍 Calle Principal #123 • Teléfono: <strong>63347328</strong></p>
+            <p style="margin: 1.5rem 0;">🕒 Abierto de 6:00 am a 8:00 pm todos los días</p>
+            
+            <a href="https://wa.me/59163347328?text=Hola%20Panader%C3%ADa%20La%20Tradici%C3%B3n%2C%20quiero%20hacer%20un%20pedido" 
+               target="_blank"
+               style="display: inline-flex; align-items: center; gap: 12px; background: #25D366; color: white; padding: 15px 40px; border-radius: 9999px; font-size: 1.3rem; text-decoration: none; margin: 1rem 0;">
+                📲 Enviar pedido por WhatsApp al 63347328
+            </a>
+            
+            <p style="margin-top: 3rem; opacity: 0.8; font-size: 0.95rem;">
+                Hecho con ❤️ para tu emprendimiento • Todo en un solo archivo HTML
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== PRODUCTOS ====================
+        const productos = [
+            {
+                id: 1,
+                emoji: "🥖",
+                nombre: "Pan Francés",
+                descripcion: "Crujiente y fresco, ideal para el desayuno",
+                precio: 2.5
+            },
+            {
+                id: 2,
+                emoji: "🥐",
+                nombre: "Croissant Clásico",
+                descripcion: "Mantequilla pura, hojaldrado y delicioso",
+                precio: 4
+            },
+            {
+                id: 3,
+                emoji: "🍞",
+                nombre: "Pan de Molde Artesanal",
+                descripcion: "Suave y esponjoso, perfecto para sándwiches",
+                precio: 8
+            },
+            {
+                id: 4,
+                emoji: "🧁",
+                nombre: "Muffin de Chocolate",
+                descripcion: "Con chips de chocolate belga",
+                precio: 5
+            },
+            {
+                id: 5,
+                emoji: "🥨",
+                nombre: "Pan de Queso",
+                descripcion: "6 unidades, ideales para picar",
+                precio: 12
+            },
+            {
+                id: 6,
+                emoji: "🍪",
+                nombre: "Galletas de Avena y Pasas",
+                descripcion: "Paquete de 8 galletas",
+                precio: 10
+            },
+            {
+                id: 7,
+                emoji: "🥧",
+                nombre: "Empanada de Carne",
+                descripcion: "Frita o al horno - unidad",
+                precio: 3.5
+            },
+            {
+                id: 8,
+                emoji: "🎂",
+                nombre: "Torta de Tres Leches",
+                descripcion: "Mini torta personal (6 porciones)",
+                precio: 28
+            }
+        ]
+
+        // ==================== CARRITO ====================
+        let carrito = []
+
+        function agregarAlCarrito(id) {
+            const producto = productos.find(p => p.id === id)
+            const itemEnCarrito = carrito.find(item => item.id === id)
+            
+            if (itemEnCarrito) {
+                itemEnCarrito.cantidad++
+            } else {
+                carrito.push({
+                    ...producto,
+                    cantidad: 1
+                })
+            }
+            
+            actualizarCarrito()
+            mostrarNotificacion(`${producto.emoji} ${producto.nombre} agregado`)
+        }
+
+        function eliminarDelCarrito(id) {
+            carrito = carrito.filter(item => item.id !== id)
+            actualizarCarrito()
+        }
+
+        function actualizarCantidad(id, cambio) {
+            const item = carrito.find(item => item.id === id)
+            if (item) {
+                item.cantidad += cambio
+                if (item.cantidad < 1) item.cantidad = 1
+                actualizarCarrito()
+            }
+        }
+
+        function actualizarCarrito() {
+            const cartCount = document.getElementById('cart-count')
+            const cartItems = document.getElementById('cart-items')
+            const cartTotal = document.getElementById('cart-total')
+            
+            cartCount.textContent = carrito.reduce((total, item) => total + item.cantidad, 0)
+            
+            let html = ''
+            let total = 0
+            
+            carrito.forEach(item => {
+                const subtotal = item.precio * item.cantidad
+                total += subtotal
+                
+                html += `
+                <div style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #eee;">
+                    <span style="font-size: 2rem;">${item.emoji}</span>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600;">${item.nombre}</div>
+                        <div style="font-size: 0.9rem; color: #666;">Bs. ${item.precio} c/u</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <button onclick="actualizarCantidad(${item.id}, -1)" style="width: 28px; height: 28px; border-radius: 50%; background: #f3f3f3; border: none; font-size: 18px;">–</button>
+                        <span style="font-weight: 700; min-width: 24px; text-align: center;">${item.cantidad}</span>
+                        <button onclick="actualizarCantidad(${item.id}, 1)" style="width: 28px; height: 28px; border-radius: 50%; background: #f3f3f3; border: none; font-size: 18px;">+</button>
+                    </div>
+                    <div style="text-align: right; font-weight: 700; width: 70px;">Bs. ${subtotal.toFixed(1)}</div>
+                    <button onclick="eliminarDelCarrito(${item.id})" style="background: none; border: none; color: #e11d48; font-size: 1.4rem;">🗑</button>
+                </div>`
+            })
+            
+            if (carrito.length === 0) {
+                html = `<p style="text-align: center; padding: 2rem 0; color: #888;">Tu carrito está vacío<br>¡Agrega algunos panes deliciosos!</p>`
+            }
+            
+            cartItems.innerHTML = html
+            cartTotal.textContent = `Bs. ${total.toFixed(1)}`
+        }
+
+        function toggleCart() {
+            const cart = document.getElementById('cart-summary')
+            cart.classList.toggle('show')
+        }
+
+        function mostrarNotificacion(mensaje) {
+            const notif = document.createElement('div')
+            notif.style.cssText = `
+                position: fixed; top: 30px; right: 30px; background: #451a03; color: #fffbeb; 
+                padding: 16px 24px; border-radius: 9999px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                z-index: 5000; display: flex; align-items: center; gap: 12px; font-weight: 600;
+            `
+            notif.innerHTML = `${mensaje} <span style="font-size: 1.4rem;">✅</span>`
+            document.body.appendChild(notif)
+            
+            setTimeout(() => {
+                notif.style.transition = 'all 0.4s'
+                notif.style.transform = 'translateY(-100px)'
+                notif.style.opacity = '0'
+                setTimeout(() => notif.remove(), 400)
+            }, 2200)
+        }
+
+        // ==================== ENVIAR PEDIDO POR WHATSAPP ====================
+        function enviarPedidoWhatsApp() {
+            if (carrito.length === 0) {
+                alert("¡Tu carrito está vacío! Agrega productos antes de enviar el pedido.")
+                return
+            }
+            
+            let mensaje = "¡Hola Panadería La Tradición! 🌟\n\n"
+            mensaje += "Quiero hacer el siguiente pedido:\n\n"
+            
+            let total = 0
+            
+            carrito.forEach(item => {
+                const subtotal = item.precio * item.cantidad
+                total += subtotal
+                mensaje += `• ${item.cantidad} x ${item.emoji} ${item.nombre} → Bs. ${subtotal.toFixed(1)}\n`
+            })
+            
+            mensaje += `\n✅ Total: Bs. ${total.toFixed(1)}\n`
+            mensaje += `📍 Entrega en: (escribe tu dirección aquí)\n`
+            mensaje += `⏰ Horario preferido: (ej. hoy antes de las 12:00)\n\n`
+            mensaje += "¡Gracias! 😊"
+            
+            // Mostrar modal de confirmación
+            document.getElementById('modal-message').innerHTML = `
+                Tu pedido es:<br><br>
+                <strong style="font-size: 1.1rem;">${mensaje.replace(/\n/g, '<br>')}</strong>
+                <br><br>
+                Se abrirá WhatsApp con este mensaje listo para enviar al <strong>63347328</strong>
+            `
+            document.getElementById('modal').style.display = 'flex'
+            
+            // Guardar el mensaje para enviarlo después
+            window.mensajePedido = mensaje
+        }
+
+        function enviarPedidoWhatsAppFinal() {
+            const telefono = "59163347328"
+            const texto = encodeURIComponent(window.mensajePedido)
+            const url = `https://wa.me/${telefono}?text=${texto}`
+            
+            cerrarModal()
+            toggleCart() // cerrar carrito
+            carrito = [] // vaciar carrito después de enviar
+            actualizarCarrito()
+            
+            // Abrir WhatsApp
+            window.open(url, '_blank')
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal').style.display = 'none'
+        }
+
+        // ==================== GENERAR PRODUCTOS ====================
+        function renderizarProductos() {
+            const container = document.getElementById('products-grid')
+            let html = ''
+            
+            productos.forEach(producto => {
+                html += `
+                <div class="product-card">
+                    <div class="product-emoji">${producto.emoji}</div>
+                    <div class="product-info">
+                        <h3>${producto.nombre}</h3>
+                        <p>${producto.descripcion}</p>
+                        <div class="product-price">Bs. ${producto.precio}</div>
+                        <button onclick="agregarAlCarrito(${producto.id})" class="cart-btn">
+                            🛒 Agregar al carrito
+                        </button>
+                    </div>
+                </div>`
+            })
+            
+            container.innerHTML = html
+        }
+
+        // ==================== INICIAR TODO ====================
+        function iniciarPagina() {
+            renderizarProductos()
+            
+            // Mensaje de bienvenida en consola (para que sepas que todo funciona)
+            console.log('%c✅ Página de Panadería La Tradición cargada correctamente', 'color: #d97706; font-size: 16px; font-weight: bold;')
+            console.log('📲 El botón de WhatsApp usa el número 59163347328 (Bolivia) y envía el pedido completo desde el carrito')
+            
+            // Scroll suave para los enlaces del menú
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') !== '#') {
+                        e.preventDefault()
+                        const target = document.querySelector(this.getAttribute('href'))
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth' })
+                        }
+                    }
+                })
+            })
+        }
+
+        // Cargar todo cuando la página esté lista
+        window.onload = iniciarPagina
+    </script>
+</body>
+</html>
